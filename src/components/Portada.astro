@@ -1,0 +1,18 @@
+---
+// La entrada: fondo vino, el nombre a la izquierda y la foto en un hexágono (como el del logo) que se abre al bajar.
+import '../styles/portada.css';
+import Foto from './Foto.astro';
+import { SITIO } from '../data/sitio.js';
+const { programa: p } = SITIO;
+const DATOS = [['Duración', `${p.semestres} semestres`], ['Plan', `${p.creditos} créditos`], ['Título', p.titulo]];
+---
+<section class="portada" id="portada">
+  <div class="ancho portada__cab">
+    <div>
+      <h1 class="portada__t">Ingeniería <span>Química</span></h1>
+      <p class="portada__p">Transforma la materia y la energía: del reactor de laboratorio a la planta industrial. Se estudia en la Facultad de Minas, UNAL Medellín.</p>
+    </div>
+    <dl class="ficha">{DATOS.map(([que, valor]) => <div><dt>{que}</dt><dd>{valor}</dd></div>)}</dl>
+  </div>
+  <div class="portada__f"><Foto nombre="portada" primera /></div>
+</section>

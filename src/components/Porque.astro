@@ -1,0 +1,29 @@
+---
+// Por qué escogerla. Los datos son los de la página oficial del programa en la Facultad de Minas.
+import Foto from './Foto.astro';
+import { SITIO } from '../data/sitio.js';
+const { programa: p } = SITIO;
+const RAZONES = [
+  ['Sirve en muchas industrias', 'Alimentos, energía, farmacéutica, cosméticos, plásticos, minerales o tratamiento de aguas: donde la materia se transforma hay un proceso que diseñar y cuidar.'],
+  ['La armas a tu medida', 'Tienes 36 créditos de libre elección y 12 de optativas disciplinares y de administración para profundizar en lo que te interese.'],
+];
+const PARA_TI = ['Te gustan la química, la física y las matemáticas.', 'Quieres saber cómo se fabrica lo que usas.', 'Te interesa que la industria gaste menos y contamine menos.', 'Disfrutas el laboratorio y resolver problemas en equipo.'];
+const FICHA = [['Título', p.titulo], ['Duración', `${p.semestres} semestres`], ['Créditos', p.creditos], ['Modalidad', 'Presencial y diurna'], ['Código SIA', p.codigoSia], ['SNIES', p.snies], ['Se ofrece desde', p.creacion]];
+---
+<section class="sec porque" id="porque">
+  <div class="ancho porque__in">
+    <figure class="porque__f"><Foto nombre="chemecar" /></figure>
+    <div>
+      <h2 class="h" data-rv>Por qué escogerla</h2>
+      {RAZONES.map(([titulo, texto]) => <div class="razon"><h3>{titulo}</h3><p>{texto}</p></div>)}
+      <div class="razon">
+        <h3>Trayectoria que se puede contar</h3>
+        <dl class="cifras"><div><dt>año en que se creó el programa en Minas</dt><dd>{p.creacion}</dd></div><div><dt>resolución del MEN que renovó su acreditación de alta calidad</dt><dd>9276</dd></div></dl>
+        <p class="porque__fuente">Fuente: página oficial del programa (Resolución 9276 de 2011).</p>
+      </div>
+      <div class="razon"><h3>¿Es para ti?</h3><ul class="puntos">{PARA_TI.map((t) => <li>{t}</li>)}</ul></div>
+      <dl class="datos">{FICHA.map(([que, valor]) => <div><dt>{que}</dt><dd>{valor}</dd></div>)}</dl>
+      <p class="porque__enlaces"><a href={p.enlaces.pagina} target="_blank" rel="noopener">Página oficial del programa</a><a href={p.enlaces.pep} target="_blank" rel="noopener">Proyecto educativo del programa (PDF)</a></p>
+    </div>
+  </div>
+</section>

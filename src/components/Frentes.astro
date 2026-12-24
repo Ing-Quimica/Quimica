@@ -1,0 +1,33 @@
+---
+// Cuatro etapas unidas por una tubería que se llena al bajar; cada foto se abre desde un hexágono.
+import '../styles/frentes.css';
+import Foto from './Foto.astro';
+const FRENTES = [
+  { nombre: 'Operaciones unitarias', foto: 'planta', materias: 'las tres Operaciones de Transferencia, Fenómenos de Transporte e Ingeniería de Procesos',
+    texto: 'Mueves masa, calor y fluidos a escala industrial: diseñas y operas columnas, intercambiadores y equipos de separación.' },
+  { nombre: 'Termodinámica', foto: 'termo', materias: 'Termodinámica General, Equilibrio de Fases y Balances de Materia y Energía',
+    texto: 'Calculas cuánta materia y energía entra, sale y se pierde en un proceso, y hasta dónde puede llegar una mezcla o una reacción.' },
+  { nombre: 'Reactores', foto: 'reactor', materias: 'Ingeniería de los Reactores Químicos y Equilibrios en Sistemas Reactivos',
+    texto: 'Diseñas el equipo donde ocurre la reacción y escoges temperatura, presión y catalizador para producir más con menos residuos.' },
+  { nombre: 'Bioprocesos', foto: 'bioproceso', materias: 'Fundamentos de Biotecnología, Bioquímica y Química Orgánica',
+    texto: 'Usas microorganismos y biomasa para hacer productos: fermentación, biorrefinerías, bioenergía y aprovechamiento de residuos.' },
+] as const;
+---
+<section class="sec frentes" id="frentes">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>De la molécula a la planta</h2><p>Química, física y matemáticas puestas a producir. Así se reparte lo que vas a aprender.</p></div>
+    <div class="frentes__l">
+      {FRENTES.map((f, i) => (
+        <article class="frente" data-frente>
+          <span class="frente__n" aria-hidden="true">{i + 1}</span>
+          <div class="frente__f"><Foto nombre={f.foto} /></div>
+          <div class="frente__t">
+            <h3 class="sub">{f.nombre}</h3>
+            <p>{f.texto}</p>
+            <p class="frente__m"><b>En la malla:</b> {f.materias}.</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

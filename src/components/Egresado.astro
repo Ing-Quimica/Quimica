@@ -1,0 +1,40 @@
+---
+// Perfil del egresado: las cinco áreas a la vista, en un mosaico con foto y piezas de vidrio. Los casos son ejemplos; las materias, de la malla.
+import '../styles/perfil.css';
+import Foto from './Foto.astro';
+import Icono from './Icono.astro';
+const AREAS = [
+  { nombre: 'Operaciones unitarias y transporte', icono: 'flask-conical', materias: ['Fenómenos de Transporte', 'Operaciones de Transferencia de Calor', 'Operaciones de Transferencia de Masa'],
+    texto: 'Aplicas la transferencia de masa, calor y cantidad de movimiento al diseño, escalado y operación de equipos y plantas.',
+    caso: 'un intercambiador ya no enfría lo que debe. Revisas caudales, temperaturas e incrustaciones antes de pedir uno nuevo.' },
+  { nombre: 'Termodinámica y balances', icono: 'thermometer', materias: ['Termodinámica General', 'Balances de Materia y Energía', 'Termodinámica del Equilibrio de Fases para Sistemas Multicomponentes'],
+    texto: 'Modelas mezclas, equilibrios de fases y sistemas reactivos para que el proceso aproveche mejor la materia y la energía.',
+    caso: 'la planta gasta demasiado vapor. Haces el balance y encuentras dónde se puede recuperar calor.' },
+  { nombre: 'Reactores y cinética', icono: 'atom', materias: ['Equilibrios en Sistemas Reactivos y Fenómenos de Superficie', 'Ingeniería de los Reactores Químicos'],
+    texto: 'Diseñas reactores homogéneos y catalíticos y escoges las condiciones para transformar materias primas con el menor impacto.',
+    caso: 'la reacción rinde menos de lo esperado. Mides su velocidad y ajustas temperatura, tiempo y catalizador.' },
+  { nombre: 'Bioprocesos y energía', icono: 'leaf', materias: ['Fundamentos de Biotecnología', 'Química Orgánica'],
+    texto: 'Biotecnología industrial, fermentación, biorrefinerías y aprovechamiento de biomasa y residuos.',
+    caso: 'un ingenio quiere sacar provecho del bagazo. Evalúas si conviene quemarlo, fermentarlo o extraer otro producto.' },
+  { nombre: 'Control y simulación', icono: 'sliders-horizontal', materias: ['Introducción al Control de Procesos', 'Fundamentos de Programación', 'Ingeniería de Procesos'],
+    texto: 'Usas métodos numéricos, simulación y sistemas de control para supervisar una planta con seguridad y calidad.',
+    caso: 'la temperatura de un tanque oscila todo el turno. Simulas el lazo y corriges el controlador.' },
+];
+---
+<section class="sec egresado" id="egresado">
+  <div class="ancho">
+    <div class="sec__cab"><h2 class="h" data-rv>Perfil del egresado</h2><p>Sales con bases de ciencias, termodinámica, balances y transporte para diseñar y operar procesos. Esto es lo que puedes hacer.</p></div>
+    <div class="perfil">
+      <figure class="perfil__foto"><Foto nombre="investigacion" /></figure>
+      {AREAS.map((a) => (
+        <article class="area" data-area>
+          <span class="area__i"><Icono nombre={a.icono} px={28} /></span>
+          <h3 class="sub">{a.nombre}</h3>
+          <p>{a.texto}</p>
+          <p class="area__caso" data-caso><b>Por ejemplo:</b> {a.caso}</p>
+          <ul class="area__m" data-materias aria-label="Materias que te preparan">{a.materias.map((m) => <li>{m}</li>)}</ul>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
